@@ -1,0 +1,10 @@
+# Capability: ask-user-question
+# Title: Ask User Question
+# Description: Ask clarifying questions to users via an interactive terminal TUI.
+
+triggers = [
+  "ask the user a clarifying question during a task",
+  "gather user preferences or requirements interactively",
+  "present multiple choices to the user and collect their answers",
+  "clarify ambiguous instructions with a question the user answers",
+]

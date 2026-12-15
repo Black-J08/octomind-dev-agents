@@ -3,7 +3,7 @@
 # Title: dev-agents PLANNING AGENT
 # Description: Creates, tracks, and updates structured task plans for the CWD project.
 
-capabilities = ["core"]
+capabilities = ["core", "ask-user-question"]
 
 [[roles]]
 welcome = "PLANNING AGENT ready. Working in {{CWD}}"

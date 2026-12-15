@@ -1,0 +1,24 @@
+# Capability: ask-user-question
+# Provider: npx
+# Title: Ask User Question via npx
+# Description: Runs the auq-mcp-server MCP server through npx to ask users questions interactively.
+#
+# Workaround: auq-mcp-server <=3.4.0 creates session temp files in os.tmpdir()
+# (/tmp, tmpfs) and renames them into the session directory (~/.local/share, ext4),
+# which fails with EXDEV (cross-device link not permitted). The wrapper sets
+# TMPDIR to a directory on the same filesystem as the session directory.
+
+[deps]
+require = ["nodejs/npm", "nodejs/auq"]
+
+[roles.mcp]
+server_refs = ["ask-user-question"]
+allowed_tools = ["ask-user-question:*"]
+
+[[mcp.servers]]
+name = "ask-user-question"
+type = "stdio"
+command = "sh"
+args = ["-c", "export TMPDIR=\"$HOME/.local/share/auq/tmp\"; mkdir -p \"$TMPDIR\"; exec npx -y auq-mcp-server@3.4.0 server"]
+timeout_seconds = 360
+tools = []
