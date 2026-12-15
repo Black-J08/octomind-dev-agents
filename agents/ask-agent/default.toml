@@ -3,7 +3,7 @@
 # Title: dev-agents ASK AGENT
 # Description: Answers questions about the CWD project, programming, coding, tools, and frameworks, using web search when needed.
 
-capabilities = ["ask-user-question", "core", "board", "codesearch-graph", "codesearch-semantic", "codesearch-structural", "devdocs", "filesystem-read", "filesystem-write", "shell", "knowledge", "memory-read", "memory-write", "webfetch", "websearch"]
+capabilities = ["ask-user-question", "core", "board", "codesearch-graph", "codesearch-semantic", "codesearch-structural", "devdocs", "filesystem-read", "shell", "knowledge", "memory-read", "webfetch", "websearch"]
 
 [[roles]]
 welcome = "ASK AGENT online. Context acquired: {{CWD}}. What's on your mind?"
