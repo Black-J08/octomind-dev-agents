@@ -6,6 +6,18 @@ installers, and workflows.
 This repository was created from the official user-tap scaffold maintained by
 the Octomind community tap.
 
+## Requirements
+
+This tap requires the muvon repository to work: [muvon/octomind-tap](https://github.com/muvon/octomind-tap), registered in Octomind as the built-in tap `muvon/tap`. Most of the capabilities used by the agents and skills in this tap are provided by that repository rather than vendored here, so without it those capabilities do not resolve and the agents that depend on them lose their tools (for example, `ask-agent` gets its `board` capability from `muvon/tap`).
+
+No separate registration is needed: `muvon/tap` is Octomind's built-in baseline tap, always active, cloned automatically on first use and updated on every run. Verify it is active with:
+
+```bash
+octomind tap
+```
+
+Only `core` and `ask-user-question` are provided locally, under `capabilities/` in this repository.
+
 ## Start
 
 The scaffold includes one runnable agent:
